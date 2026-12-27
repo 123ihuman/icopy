@@ -3,35 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Apps</title>
+<title>Divy Apps — Install Hub</title>
 <style>
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f1f3f4; margin: 0; padding: 20px; }
-h1 { text-align: center; color: #202124; margin: 16px 0 24px; }
-.card { background: #fff; border-radius: 16px; padding: 20px; margin: 14px auto; max-width: 420px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-.card h2 { margin: 0 0 6px; color: #202124; font-size: 20px; }
-.card p { margin: 0 0 14px; color: #5f6368; font-size: 14px; }
-.btn { display: block; text-align: center; text-decoration: none; color: #fff; padding: 14px; border-radius: 24px; font-weight: 700; font-size: 16px; }
-.btn.dhundho { background: #1a73e8; }
-.btn.noor { background: #0a6e4f; }
-.info { text-align: center; color: #5f6368; font-size: 12px; margin-top: 20px; line-height: 1.5; }
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #5f6672;
+  --blue: #1a73e8;
+  --green: #0a6e4f;
+  --gold: #c9a227;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #eef3fb 0%, #f7f8fb 40%, #ffffff 100%);
+  color: var(--text);
+  padding: 24px 16px 60px;
+}
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.hero .badge {
+  display: inline-block;
+  background: #e8f0fe;
+  color: #1a73e8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: .4px;
+}
+.hero h1 {
+  font-size: 28px;
+  margin: 14px 0 6px;
+  letter-spacing: -0.5px;
+}
+.hero p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.app-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
+  border: 1px solid #e6e9ef;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.app-info {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.app-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+.app-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-right: 6px;
+  margin-bottom: 8px;
+}
+.tag.blue { background: #e8f0fe; color: #1a73e8; }
+.tag.green { background: #e6f4ef; color: #0a6e4f; }
+.tag.gold { background: #fdf3d7; color: #8a6d1d; }
+.download-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.download-btn.dhundho { background: var(--blue); }
+.download-btn.noor { background: var(--green); }
+.qr-wrap {
+  flex: 0 0 120px;
+  text-align: center;
+}
+.qr-wrap img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 1px solid #e2e6ee;
+  background: #fff;
+  padding: 6px;
+}
+.qr-wrap small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.section {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 26px;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 6px 24px rgba(16,24,40,0.06);
+}
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.section p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.support-item {
+  background: #f8fafc;
+  border: 1px solid #e6e9ef;
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+}
+.support-item strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.support-item span {
+  font-size: 13px;
+  color: var(--muted);
+  word-break: break-word;
+}
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #8a919c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 520px) {
+  .app-card { flex-direction: column; align-items: flex-start; }
+  .qr-wrap { margin-top: 6px; }
+}
 </style>
 </head>
 <body>
-<h1>📱 Download Apps</h1>
+<div class="container">
 
-<div class="card">
-  <h2>ढूँढो (Dhundho)</h2>
-  <p>World Search Engine — Hindi / English</p>
-  <a class="btn dhundho" href="https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk" download>Download APK</a>
+  <div class="hero">
+    <span class="badge">FREE · NO ADS · MADE WITH ❤️</span>
+    <h1>Divy Apps — Install Hub</h1>
+    <p>Download my apps directly. Developed by <strong>दिव्य (Divy)</strong> after 1+ year of night-and-day work — completely free for everyone.</p>
+  </div>
+
+  <!-- DHUNDHO -->
+  <div class="app-card">
+    <div class="app-info">
+      <span class="tag blue">World Search</span>
+      <h2 class="app-name">ढूँढो (Dhundho)</h2>
+      <p class="app-sub">Hindi / English search engine with AI Overview, Cloudflare sites, Wikipedia, news, shopping and more.</p>
+      <a class="download-btn dhundho" href="https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk" download>⬇ Download Dhundho APK</a>
+    </div>
+    <div class="qr-wrap">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk" alt="Dhundho QR">
+      <small>Scan to download</small>
+    </div>
+  </div>
+
+  <!-- NOOR TALASH -->
+  <div class="app-card">
+    <div class="app-info">
+      <span class="tag green">Islamic Search</span>
+      <h2 class="app-name">نور تلاش (Noor Talash)</h2>
+      <p class="app-sub">Urdu / Arabic / Islamic search engine with Quran, Hadith, Urdu news, AI Mode chat and cloud sites.</p>
+      <a class="download-btn noor" href="https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk" download>⬇ Download Noor Talash APK</a>
+    </div>
+    <div class="qr-wrap">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk" alt="Noor Talash QR">
+      <small>Scan to download</small>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="section">
+    <h2>❤️ Support My Work</h2>
+    <p>I built these apps completely free — no ads, no subscriptions. It took over a year of daily work. If these apps help you, you can support me with any amount. Even ₹10 keeps the servers and updates alive.</p>
+    <div class="support-grid">
+      <a class="support-item" href="https://wa.me/919369224174" target="_blank">
+        <strong>WhatsApp</strong>
+        <span>+91 93692 24174</span>
+      </a>
+      <a class="support-item" href="mailto:uma7905439195@gmail.com">
+        <strong>Email</strong>
+        <span>uma7905439195@gmail.com</span>
+      </a>
+      <div class="support-item">
+        <strong>UPI / PhonePe / GPay</strong>
+        <span>9369224174@upi</span>
+      </div>
+      <a class="support-item" href="https://github.com/123ihuman" target="_blank">
+        <strong>GitHub</strong>
+        <span>github.com/123ihuman</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    Developed by <strong>दिव्य (Divy)</strong> · Made with ❤️ for students, families and everyone.<br>
+    Apps are free. Support is optional. Please share with people who need them.
+  </div>
+
 </div>
-
-<div class="card">
-  <h2>نور تلاش (Noor Talash)</h2>
-  <p>Islamic Urdu Search Engine</p>
-  <a class="btn noor" href="https://github.com/123ihuman/noor-updates/releases/download/v2.0/app-debug.apk" download>Download APK</a>
-</div>
-
-<p class="info">After download, tap the file to install.<br>If asked, enable "Install unknown apps" for Chrome.</p>
-
 </body>
 </html>
