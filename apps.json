@@ -1,0 +1,33 @@
+{
+  "pageUrl": "https://123ihuman.github.io/icopy/install.html",
+  "owner": {
+    "nameHi": "दिव्य",
+    "nameEn": "Divy",
+    "photo": "owner.jpg",
+    "messageHi": "यह सभी ऐप्स पूरी तरह मुफ़्त हैं — कोई विज्ञापन नहीं, कोई सब्सक्रिप्शन नहीं। इन्हें बनाने में 1 साल से ज़्यादा की मेहनत लगी है। अगर ये ऐप्स आपके काम आते हैं तो आप मेरी मदद कर सकते हैं।",
+    "messageEn": "All these apps are 100% free — no ads, no subscriptions. Built over 1+ year of hard work. Support is optional.",
+    "whatsapp": "919369224174",
+    "email": "uma7905439195@gmail.com",
+    "upi": "9369224174"
+  },
+  "apps": [
+    {
+      "id": "dhundho",
+      "title": "ढूँढो (Dhundho)",
+      "subtitle": "World Search Engine · Hindi / English",
+      "tag": "World Search",
+      "tagClass": "blue",
+      "btnClass": "dhundho",
+      "apk": "https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk"
+    },
+    {
+      "id": "noor",
+      "title": "نور تلاش (Noor Talash)",
+      "subtitle": "Global Islamic Urdu Search Engine",
+      "tag": "Islamic Search",
+      "tagClass": "green",
+      "btnClass": "noor",
+      "apk": "https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk"
+    }
+  ]
+}
