@@ -6,49 +6,136 @@
 <title>Divy Apps — Free Install Hub</title>
 <style>
 :root{
-  --bg1:#e9f3ff; --bg2:#f6fbff; --card:#ffffff;
-  --text:#16181d; --muted:#5a6270; --blue:#1a73e8; --green:#0a6e4f; --gold:#c9a227;
+  --text:#111827; --muted:#4b5563; --blue:#1a73e8; --green:#0a6e4f;
 }
 *{box-sizing:border-box}
 body{
-  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,#eef7ff);
-  color:var(--text); padding:22px 14px 70px;
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, #bae6fd 0%, transparent 45%),
+    linear-gradient(160deg, #c7e5ff 0%, #dbeafe 45%, #b8dcff 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  padding:22px 14px 70px;
+  min-height:100vh;
 }
-.container{max-width:760px;margin:0 auto}
-.hero{text-align:center;margin-bottom:26px}
-.badge{display:inline-block;background:#dbeafe;color:#1a73e8;font-size:12px;font-weight:800;padding:6px 14px;border-radius:999px}
-.hero h1{font-size:28px;margin:12px 0 4px;letter-spacing:-.5px}
-.hero p{color:var(--muted);font-size:14px;line-height:1.55;margin:6px auto 0;max-width:600px}
-.owner-box{display:flex;gap:14px;align-items:center;justify-content:center;margin:18px auto;background:#fff;border:1px solid #dce7f5;border-radius:20px;padding:14px 18px;max-width:460px;box-shadow:0 6px 20px rgba(26,115,232,.10)}
-.owner-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #1a73e8;background:#ddd}
-.owner-name{font-weight:800;font-size:18px}
-.owner-sub{font-size:12px;color:var(--muted)}
-.app-card{background:var(--card);border:1px solid #dce6f2;border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 8px 26px rgba(16,24,40,.08);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.container{max-width:780px;margin:0 auto}
+.hero{
+  text-align:center;margin-bottom:26px;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(147,197,253,0.7);
+  border-radius:24px;
+  padding:22px 16px;
+  box-shadow:0 10px 30px rgba(26,115,232,0.12);
+}
+.badge{
+  display:inline-block;background:#1a73e8;color:#fff;
+  font-size:11px;font-weight:800;padding:6px 14px;border-radius:999px;letter-spacing:.3px;
+}
+.hero h1{font-size:28px;margin:12px 0 6px;letter-spacing:-.5px;color:#0f2a5c}
+.hero p{color:#334155;font-size:14px;line-height:1.6;margin:6px auto 0;max-width:620px}
+.owner-box{
+  display:flex;gap:14px;align-items:center;justify-content:center;
+  margin:16px auto;background:#ffffff;
+  border:2px solid #60a5fa;border-radius:20px;padding:12px 20px;max-width:440px;
+  box-shadow:0 6px 20px rgba(26,115,232,.18);
+}
+.owner-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #1a73e8;background:#dbeafe}
+.owner-name{font-weight:800;font-size:18px;color:#0f2a5c}
+.owner-sub{font-size:12px;color:#475569}
+
+/* APP CARDS - SEPARATE THEMES */
+.app-card{
+  border-radius:24px;
+  padding:22px;
+  margin-bottom:20px;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.app-card:hover{transform:translateY(-2px)}
+
+.app-card.theme-blue{
+  background:linear-gradient(135deg,#ffffff 0%,#dbeafe 100%);
+  border:2px solid #60a5fa;
+  box-shadow:0 12px 30px rgba(26,115,232,.18);
+}
+.app-card.theme-green{
+  background:linear-gradient(135deg,#ffffff 0%,#d1fae5 100%);
+  border:2px solid #34d399;
+  box-shadow:0 12px 30px rgba(10,110,79,.18);
+}
+.app-card.theme-purple{
+  background:linear-gradient(135deg,#ffffff 0%,#ede9fe 100%);
+  border:2px solid #a78bfa;
+  box-shadow:0 12px 30px rgba(124,58,237,.18);
+}
+.app-card.theme-amber{
+  background:linear-gradient(135deg,#ffffff 0%,#fef3c7 100%);
+  border:2px solid #fbbf24;
+  box-shadow:0 12px 30px rgba(217,119,6,.18);
+}
+.app-card.theme-rose{
+  background:linear-gradient(135deg,#ffffff 0%,#ffe4e6 100%);
+  border:2px solid #fb7185;
+  box-shadow:0 12px 30px rgba(225,29,72,.18);
+}
+
 .app-info{flex:1 1 250px;min-width:0}
-.tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
-.tag.blue{background:#e8f0fe;color:#1a73e8}
-.tag.green{background:#e4f5ee;color:#0a6e4f}
-.tag.gold{background:#fdf3d7;color:#8a6d1d}
-.app-name{font-size:20px;font-weight:800;margin:0 0 4px}
-.app-sub{color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 12px}
-.btn{display:inline-block;text-decoration:none;color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.btn.dhundho{background:var(--blue)}
-.btn.noor{background:var(--green)}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.tag.blue{background:#1a73e8;color:#fff}
+.tag.green{background:#0a6e4f;color:#fff}
+.tag.gold{background:#c9a227;color:#fff}
+.tag.purple{background:#7c3aed;color:#fff}
+.tag.rose{background:#e11d48;color:#fff}
+
+.app-name{font-size:21px;font-weight:800;margin:0 0 4px;color:#0f172a}
+.app-sub{color:#475569;font-size:14px;line-height:1.45;margin:0 0 14px}
+.btn{
+  display:inline-block;text-decoration:none;color:#fff;
+  padding:12px 24px;border-radius:999px;font-weight:800;font-size:15px;
+  box-shadow:0 5px 14px rgba(0,0,0,.18);
+}
+.btn.dhundho{background:linear-gradient(135deg,#1a73e8,#2563eb)}
+.btn.noor{background:linear-gradient(135deg,#0a6e4f,#059669)}
+.btn.purple{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+.btn.amber{background:linear-gradient(135deg,#d97706,#b45309)}
+.btn.rose{background:linear-gradient(135deg,#e11d48,#be123c)}
+
 .qr-wrap{flex:0 0 118px;text-align:center}
-.qr-wrap img{width:118px;height:118px;border-radius:12px;border:1px solid #dbe4f0;background:#fff;padding:6px}
-.qr-wrap small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-.section{background:#fff;border:1px solid #dce6f2;border-radius:22px;padding:20px;margin-top:22px;box-shadow:0 8px 26px rgba(16,24,40,.06)}
-.section h2{margin:0 0 10px;font-size:18px}
-.section p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+.qr-wrap img{width:118px;height:118px;border-radius:14px;border:2px solid rgba(255,255,255,0.9);background:#fff;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.qr-wrap small{display:block;font-size:10px;color:#475569;margin-top:4px;font-weight:600}
+
+.section{
+  background:rgba(255,255,255,0.88);
+  border:2px solid #93c5fd;
+  border-radius:24px;padding:22px;margin-top:24px;
+  box-shadow:0 10px 28px rgba(26,115,232,.10);
+}
+.section h2{margin:0 0 10px;font-size:19px;color:#0f2a5c}
+.section p{margin:0 0 12px;color:#475569;font-size:14px;line-height:1.65}
 .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
-.support-item{background:#f5f9ff;border:1px solid #dbe6f5;border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--text);display:block}
-.support-item strong{display:block;font-size:13px;margin-bottom:4px}
-.support-item span{font-size:13px;color:var(--muted);word-break:break-word}
+.support-item{
+  background:linear-gradient(135deg,#ffffff,#e0f2fe);
+  border:1.5px solid #7dd3fc;border-radius:16px;padding:12px 14px;
+  text-decoration:none;color:var(--text);display:block;
+}
+.support-item strong{display:block;font-size:13px;margin-bottom:4px;color:#0369a1}
+.support-item span{font-size:13px;color:#475569;word-break:break-word}
 .share-qr{margin-top:18px;text-align:center}
-.share-qr img{width:150px;height:150px;border-radius:14px;border:1px solid #dbe4f0;padding:8px;background:#fff}
-.footer{text-align:center;margin-top:26px;color:#7b8494;font-size:12px;line-height:1.6}
-@media(max-width:520px){.app-card{flex-direction:column;align-items:flex-start}.qr-wrap{align-self:center}}
+.share-qr img{width:150px;height:150px;border-radius:16px;border:2px solid #60a5fa;padding:8px;background:#fff}
+.footer{text-align:center;margin-top:26px;color:#334155;font-size:12px;line-height:1.6;font-weight:500}
+@media(max-width:520px){
+  .app-card{flex-direction:column;align-items:flex-start}
+  .qr-wrap{align-self:center;margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -74,9 +161,9 @@ body{
     <p id="supportMsg"></p>
     <div class="support-grid" id="supportGrid"></div>
     <div class="share-qr">
-      <div style="font-weight:700;margin-bottom:8px;">📤 Share this page (Scan QR)</div>
+      <div style="font-weight:800;margin-bottom:8px;color:#0f2a5c;">📤 Share this page (Scan QR)</div>
       <img id="shareQr" src="" alt="Share QR">
-      <div style="font-size:12px;color:#6b7280;margin-top:6px;">Scan to open this install page</div>
+      <div style="font-size:12px;color:#475569;margin-top:6px;">Scan to open this install page</div>
     </div>
   </div>
 
@@ -98,6 +185,17 @@ const FALLBACK = {
   apps: []
 };
 
+const THEMES = ['blue','green','purple','amber','rose'];
+
+function pickTheme(app, idx){
+  if (app.tagClass === 'green' || app.btnClass === 'noor') return 'green';
+  if (app.tagClass === 'blue' || app.btnClass === 'dhundho') return 'blue';
+  if (app.tagClass === 'gold' || app.tagClass === 'amber') return 'amber';
+  if (app.tagClass === 'purple') return 'purple';
+  if (app.tagClass === 'rose') return 'rose';
+  return THEMES[idx % THEMES.length];
+}
+
 function render(data){
   const o = data.owner || FALLBACK.owner;
   document.getElementById('ownerName').textContent = (o.nameHi||'दिव्य') + ' (' + (o.nameEn||'Divy') + ')';
@@ -115,16 +213,17 @@ function render(data){
 
   const ac = document.getElementById('appsContainer');
   ac.innerHTML = '';
-  (data.apps||[]).forEach(app => {
+  (data.apps||[]).forEach((app, idx) => {
+    const theme = pickTheme(app, idx);
     const qrData = encodeURIComponent(app.apk);
     const card = document.createElement('div');
-    card.className = 'app-card';
+    card.className = 'app-card theme-' + theme;
     card.innerHTML = `
       <div class="app-info">
-        <span class="tag ${app.tagClass||'blue'}">${app.tag||'App'}</span>
+        <span class="tag ${theme}">${app.tag||'App'}</span>
         <h2 class="app-name">${app.title}</h2>
         <p class="app-sub">${app.subtitle||''}</p>
-        <a class="btn ${app.btnClass||'dhundho'}" href="${app.apk}" download>⬇ Download APK</a>
+        <a class="btn ${theme}" href="${app.apk}" download>⬇ Download APK</a>
       </div>
       <div class="qr-wrap">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}" alt="${app.title} QR">
