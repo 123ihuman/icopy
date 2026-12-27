@@ -18,7 +18,9 @@
       "tag": "World Search",
       "tagClass": "blue",
       "btnClass": "dhundho",
-      "apk": "https://github.com/123ihuman/dhundho-updates/releases/latest/download/app-debug.apk"
+      "keywords": "dhundho ढूँढो search engine world hindi english",
+      "apk": "https://github.com/123ihuman/dhundho-updates/releases/latest/download/app-debug.apk",
+      "webUrl": "https://123ihuman.github.io/icopy/dhundho/"
     },
     {
       "id": "noor",
@@ -27,7 +29,9 @@
       "tag": "Islamic Search",
       "tagClass": "green",
       "btnClass": "noor",
-      "apk": "https://github.com/123ihuman/noor-updates/releases/latest/download/app-debug.apk"
+      "keywords": "noor talash نور تلاش islamic urdu arabic quran search",
+      "apk": "https://github.com/123ihuman/noor-updates/releases/latest/download/app-debug.apk",
+      "webUrl": "https://123ihuman.github.io/icopy/noor/"
     },
     {
       "id": "youtubepro",
@@ -36,7 +40,9 @@
       "tag": "Video",
       "tagClass": "rose",
       "btnClass": "rose",
-      "apk": "https://github.com/123ihuman/youtubepro-updates/releases/latest/download/app-debug.apk"
+      "keywords": "youtube pro video shorts adfree background play",
+      "apk": "https://github.com/123ihuman/youtubepro-updates/releases/latest/download/app-debug.apk",
+      "webUrl": "https://123ihuman.github.io/icopy/youtubepro/"
     }
   ]
 }
