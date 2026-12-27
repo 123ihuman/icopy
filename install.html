@@ -1,248 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Divy Apps — Install Hub</title>
+<title>Divy Apps — Free Install Hub</title>
 <style>
-:root {
-  --bg: #f4f6fb;
-  --card: #ffffff;
-  --text: #16181d;
-  --muted: #5f6672;
-  --blue: #1a73e8;
-  --green: #0a6e4f;
-  --gold: #c9a227;
+:root{
+  --bg1:#e9f3ff; --bg2:#f6fbff; --card:#ffffff;
+  --text:#16181d; --muted:#5a6270; --blue:#1a73e8; --green:#0a6e4f; --gold:#c9a227;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(180deg, #eef3fb 0%, #f7f8fb 40%, #ffffff 100%);
-  color: var(--text);
-  padding: 24px 16px 60px;
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,#eef7ff);
+  color:var(--text); padding:22px 14px 70px;
 }
-.container {
-  max-width: 720px;
-  margin: 0 auto;
-}
-.hero {
-  text-align: center;
-  margin-bottom: 28px;
-}
-.hero .badge {
-  display: inline-block;
-  background: #e8f0fe;
-  color: #1a73e8;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-  letter-spacing: .4px;
-}
-.hero h1 {
-  font-size: 28px;
-  margin: 14px 0 6px;
-  letter-spacing: -0.5px;
-}
-.hero p {
-  color: var(--muted);
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.app-card {
-  background: var(--card);
-  border-radius: 20px;
-  padding: 22px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
-  border: 1px solid #e6e9ef;
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.app-info {
-  flex: 1 1 240px;
-  min-width: 0;
-}
-.app-name {
-  font-size: 20px;
-  font-weight: 800;
-  margin: 0 0 4px;
-}
-.app-sub {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 0 0 14px;
-  line-height: 1.45;
-}
-.tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-right: 6px;
-  margin-bottom: 8px;
-}
-.tag.blue { background: #e8f0fe; color: #1a73e8; }
-.tag.green { background: #e6f4ef; color: #0a6e4f; }
-.tag.gold { background: #fdf3d7; color: #8a6d1d; }
-.download-btn {
-  display: inline-block;
-  text-decoration: none;
-  color: #fff;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 15px;
-  margin-top: 6px;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
-}
-.download-btn.dhundho { background: var(--blue); }
-.download-btn.noor { background: var(--green); }
-.qr-wrap {
-  flex: 0 0 120px;
-  text-align: center;
-}
-.qr-wrap img {
-  width: 120px;
-  height: 120px;
-  border-radius: 12px;
-  border: 1px solid #e2e6ee;
-  background: #fff;
-  padding: 6px;
-}
-.qr-wrap small {
-  display: block;
-  margin-top: 4px;
-  font-size: 10px;
-  color: var(--muted);
-}
-.section {
-  background: var(--card);
-  border-radius: 20px;
-  padding: 22px;
-  margin-top: 26px;
-  border: 1px solid #e6e9ef;
-  box-shadow: 0 6px 24px rgba(16,24,40,0.06);
-}
-.section h2 {
-  margin: 0 0 10px;
-  font-size: 18px;
-}
-.section p {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.support-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-top: 14px;
-}
-.support-item {
-  background: #f8fafc;
-  border: 1px solid #e6e9ef;
-  border-radius: 14px;
-  padding: 12px 14px;
-  text-decoration: none;
-  color: var(--text);
-  display: block;
-}
-.support-item strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-.support-item span {
-  font-size: 13px;
-  color: var(--muted);
-  word-break: break-word;
-}
-.footer {
-  text-align: center;
-  margin-top: 30px;
-  color: #8a919c;
-  font-size: 12px;
-  line-height: 1.6;
-}
-@media (max-width: 520px) {
-  .app-card { flex-direction: column; align-items: flex-start; }
-  .qr-wrap { margin-top: 6px; }
-}
+.container{max-width:760px;margin:0 auto}
+.hero{text-align:center;margin-bottom:26px}
+.badge{display:inline-block;background:#dbeafe;color:#1a73e8;font-size:12px;font-weight:800;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:28px;margin:12px 0 4px;letter-spacing:-.5px}
+.hero p{color:var(--muted);font-size:14px;line-height:1.55;margin:6px auto 0;max-width:600px}
+.owner-box{display:flex;gap:14px;align-items:center;justify-content:center;margin:18px auto;background:#fff;border:1px solid #dce7f5;border-radius:20px;padding:14px 18px;max-width:460px;box-shadow:0 6px 20px rgba(26,115,232,.10)}
+.owner-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #1a73e8;background:#ddd}
+.owner-name{font-weight:800;font-size:18px}
+.owner-sub{font-size:12px;color:var(--muted)}
+.app-card{background:var(--card);border:1px solid #dce6f2;border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 8px 26px rgba(16,24,40,.08);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.app-info{flex:1 1 250px;min-width:0}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.tag.blue{background:#e8f0fe;color:#1a73e8}
+.tag.green{background:#e4f5ee;color:#0a6e4f}
+.tag.gold{background:#fdf3d7;color:#8a6d1d}
+.app-name{font-size:20px;font-weight:800;margin:0 0 4px}
+.app-sub{color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 12px}
+.btn{display:inline-block;text-decoration:none;color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.btn.dhundho{background:var(--blue)}
+.btn.noor{background:var(--green)}
+.qr-wrap{flex:0 0 118px;text-align:center}
+.qr-wrap img{width:118px;height:118px;border-radius:12px;border:1px solid #dbe4f0;background:#fff;padding:6px}
+.qr-wrap small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.section{background:#fff;border:1px solid #dce6f2;border-radius:22px;padding:20px;margin-top:22px;box-shadow:0 8px 26px rgba(16,24,40,.06)}
+.section h2{margin:0 0 10px;font-size:18px}
+.section p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.support-item{background:#f5f9ff;border:1px solid #dbe6f5;border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--text);display:block}
+.support-item strong{display:block;font-size:13px;margin-bottom:4px}
+.support-item span{font-size:13px;color:var(--muted);word-break:break-word}
+.share-qr{margin-top:18px;text-align:center}
+.share-qr img{width:150px;height:150px;border-radius:14px;border:1px solid #dbe4f0;padding:8px;background:#fff}
+.footer{text-align:center;margin-top:26px;color:#7b8494;font-size:12px;line-height:1.6}
+@media(max-width:520px){.app-card{flex-direction:column;align-items:flex-start}.qr-wrap{align-self:center}}
 </style>
 </head>
 <body>
 <div class="container">
-
   <div class="hero">
-    <span class="badge">FREE · NO ADS · MADE WITH ❤️</span>
+    <span class="badge">FREE · NO ADS · NO SUBSCRIPTION</span>
     <h1>Divy Apps — Install Hub</h1>
-    <p>Download my apps directly. Developed by <strong>दिव्य (Divy)</strong> after 1+ year of night-and-day work — completely free for everyone.</p>
-  </div>
-
-  <!-- DHUNDHO -->
-  <div class="app-card">
-    <div class="app-info">
-      <span class="tag blue">World Search</span>
-      <h2 class="app-name">ढूँढो (Dhundho)</h2>
-      <p class="app-sub">Hindi / English search engine with AI Overview, Cloudflare sites, Wikipedia, news, shopping and more.</p>
-      <a class="download-btn dhundho" href="https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk" download>⬇ Download Dhundho APK</a>
-    </div>
-    <div class="qr-wrap">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk" alt="Dhundho QR">
-      <small>Scan to download</small>
-    </div>
-  </div>
-
-  <!-- NOOR TALASH -->
-  <div class="app-card">
-    <div class="app-info">
-      <span class="tag green">Islamic Search</span>
-      <h2 class="app-name">نور تلاش (Noor Talash)</h2>
-      <p class="app-sub">Urdu / Arabic / Islamic search engine with Quran, Hadith, Urdu news, AI Mode chat and cloud sites.</p>
-      <a class="download-btn noor" href="https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk" download>⬇ Download Noor Talash APK</a>
-    </div>
-    <div class="qr-wrap">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk" alt="Noor Talash QR">
-      <small>Scan to download</small>
-    </div>
-  </div>
-
-  <!-- SUPPORT -->
-  <div class="section">
-    <h2>❤️ Support My Work</h2>
-    <p>I built these apps completely free — no ads, no subscriptions. It took over a year of daily work. If these apps help you, you can support me with any amount. Even ₹10 keeps the servers and updates alive.</p>
-    <div class="support-grid">
-      <a class="support-item" href="https://wa.me/919369224174" target="_blank">
-        <strong>WhatsApp</strong>
-        <span>+91 93692 24174</span>
-      </a>
-      <a class="support-item" href="mailto:uma7905439195@gmail.com">
-        <strong>Email</strong>
-        <span>uma7905439195@gmail.com</span>
-      </a>
-      <div class="support-item">
-        <strong>UPI / PhonePe / GPay</strong>
-        <span>9369224174@upi</span>
+    <p id="ownerMsgHi"></p>
+    <div class="owner-box">
+      <img id="ownerPhoto" src="owner.jpg" alt="Divy">
+      <div>
+        <div class="owner-name" id="ownerName"></div>
+        <div class="owner-sub">Developer · 1+ Year Hard Work</div>
       </div>
-      <a class="support-item" href="https://github.com/123ihuman" target="_blank">
-        <strong>GitHub</strong>
-        <span>github.com/123ihuman</span>
-      </a>
+    </div>
+    <p id="ownerMsgEn"></p>
+  </div>
+
+  <div id="appsContainer"></div>
+
+  <div class="section">
+    <h2>❤️ Support / मदद करें</h2>
+    <p id="supportMsg"></p>
+    <div class="support-grid" id="supportGrid"></div>
+    <div class="share-qr">
+      <div style="font-weight:700;margin-bottom:8px;">📤 Share this page (Scan QR)</div>
+      <img id="shareQr" src="" alt="Share QR">
+      <div style="font-size:12px;color:#6b7280;margin-top:6px;">Scan to open this install page</div>
     </div>
   </div>
 
   <div class="footer">
-    Developed by <strong>दिव्य (Divy)</strong> · Made with ❤️ for students, families and everyone.<br>
-    Apps are free. Support is optional. Please share with people who need them.
+    Developed by <strong>दिव्य (Divy)</strong> · Made with ❤️ for everyone.<br>
+    Apps are free. Support is optional. Share with people who need them.
   </div>
-
 </div>
+
+<script>
+const FALLBACK = {
+  pageUrl: location.href.split('?')[0],
+  owner: {
+    nameHi: "दिव्य", nameEn: "Divy", photo: "owner.jpg",
+    messageHi: "यह सभी ऐप्स पूरी तरह मुफ़्त हैं — कोई विज्ञापन नहीं, कोई सब्सक्रिप्शन नहीं। इन्हें बनाने में 1 साल से ज़्यादा की मेहनत लगी है।",
+    messageEn: "All these apps are 100% free — no ads, no subscriptions.",
+    whatsapp: "919369224174", email: "uma7905439195@gmail.com", upi: "9369224174"
+  },
+  apps: []
+};
+
+function render(data){
+  const o = data.owner || FALLBACK.owner;
+  document.getElementById('ownerName').textContent = (o.nameHi||'दिव्य') + ' (' + (o.nameEn||'Divy') + ')';
+  document.getElementById('ownerPhoto').src = o.photo || 'owner.jpg';
+  document.getElementById('ownerMsgHi').textContent = o.messageHi || '';
+  document.getElementById('ownerMsgEn').textContent = o.messageEn || '';
+  document.getElementById('supportMsg').textContent = (o.messageHi||'') + ' ' + (o.messageEn||'');
+
+  const sg = document.getElementById('supportGrid');
+  sg.innerHTML = `
+    <a class="support-item" href="https://wa.me/${o.whatsapp}" target="_blank"><strong>WhatsApp</strong><span>+${o.whatsapp}</span></a>
+    <a class="support-item" href="mailto:${o.email}"><strong>Email</strong><span>${o.email}</span></a>
+    <div class="support-item"><strong>UPI / PhonePe / GPay</strong><span>${o.upi}</span></div>
+  `;
+
+  const ac = document.getElementById('appsContainer');
+  ac.innerHTML = '';
+  (data.apps||[]).forEach(app => {
+    const qrData = encodeURIComponent(app.apk);
+    const card = document.createElement('div');
+    card.className = 'app-card';
+    card.innerHTML = `
+      <div class="app-info">
+        <span class="tag ${app.tagClass||'blue'}">${app.tag||'App'}</span>
+        <h2 class="app-name">${app.title}</h2>
+        <p class="app-sub">${app.subtitle||''}</p>
+        <a class="btn ${app.btnClass||'dhundho'}" href="${app.apk}" download>⬇ Download APK</a>
+      </div>
+      <div class="qr-wrap">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}" alt="${app.title} QR">
+        <small>Scan to download</small>
+      </div>`;
+    ac.appendChild(card);
+  });
+
+  const pageQr = document.getElementById('shareQr');
+  pageQr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(data.pageUrl || location.href.split('?')[0]);
+}
+
+async function init(){
+  try {
+    const res = await fetch('apps.json?t=' + Date.now());
+    if (res.ok) {
+      const data = await res.json();
+      render(data);
+      return;
+    }
+  } catch(e){}
+  render(FALLBACK);
+}
+init();
+</script>
 </body>
 </html>
