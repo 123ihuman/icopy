@@ -14,20 +14,29 @@
     {
       "id": "dhundho",
       "title": "ढूँढो (Dhundho)",
-      "subtitle": "World Search Engine · Hindi / English",
+      "subtitle": "World Search Engine · Hindi / English · AI Overview",
       "tag": "World Search",
       "tagClass": "blue",
       "btnClass": "dhundho",
-      "apk": "https://github.com/123ihuman/dhundho-updates/releases/download/v2.0/app-debug.apk"
+      "apk": "https://github.com/123ihuman/dhundho-updates/releases/latest/download/app-debug.apk"
     },
     {
       "id": "noor",
       "title": "نور تلاش (Noor Talash)",
-      "subtitle": "Global Islamic Urdu Search Engine",
+      "subtitle": "Global Islamic Urdu Search Engine · AI Mode",
       "tag": "Islamic Search",
       "tagClass": "green",
       "btnClass": "noor",
-      "apk": "https://github.com/123ihuman/noor-updates/releases/download/NOOR/app-debug.apk"
+      "apk": "https://github.com/123ihuman/noor-updates/releases/latest/download/app-debug.apk"
+    },
+    {
+      "id": "youtubepro",
+      "title": "YouTube Pro",
+      "subtitle": "Ad-free YouTube · Background play · Shorts · Playlists",
+      "tag": "Video",
+      "tagClass": "rose",
+      "btnClass": "rose",
+      "apk": "https://github.com/123ihuman/youtubepro-updates/releases/latest/download/app-debug.apk"
     }
   ]
 }
