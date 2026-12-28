@@ -177,6 +177,32 @@ body{
   .qr-wrap{align-self:center;margin-top:6px}
 }
 </style>
+  <style id="apps-grid-2col">
+#appsContainer{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+#appsContainer .app-card{
+  flex-direction:column !important;
+  align-items:stretch !important;
+  padding:14px !important;
+  margin-bottom:0 !important;
+  gap:10px !important;
+}
+#appsContainer .app-info{ flex:1 1 auto !important; min-width:0 !important; }
+#appsContainer .app-name{ font-size:16px !important; line-height:1.2 !important; }
+#appsContainer .app-sub{ font-size:12px !important; margin-bottom:8px !important; line-height:1.35 !important; }
+#appsContainer .btn-row{ gap:6px !important; }
+#appsContainer .btn{ padding:8px 12px !important; font-size:12px !important; }
+#appsContainer .qr-wrap{ flex:0 0 auto !important; align-self:center !important; }
+#appsContainer .qr-wrap img{ width:84px !important; height:84px !important; }
+#appsContainer .qr-wrap small{ font-size:9px !important; }
+#appsContainer .tag{ font-size:10px !important; padding:3px 8px !important; }
+@media(max-width:360px){
+  #appsContainer{ grid-template-columns:1fr !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
